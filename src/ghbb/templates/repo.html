@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{% if repo %}{{ repo.full_name }}{% else %}Repository{% endif %} · ghbb{% endblock %}
+{% block content %}
+{% if repo %}
+<section class="section-block">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Repository</p>
+      <h1><code>{{ repo.full_name }}</code></h1>
+    </div>
+  </div>
+  <form class="filter-form compact" method="get">
+    <label>Kind
+      <select name="kind">
+        <option value="" {% if not kind %}selected{% endif %}>Any</option>
+        {% for option in ['issue','pull','discussion','release'] %}
+        <option value="{{ option }}" {% if kind == option %}selected{% endif %}>{{ option }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>State<input type="text" name="state" value="{{ state or '' }}"></label>
+    <button type="submit">Filter</button>
+  </form>
+</section>
+
+<section class="section-block">
+  <div class="section-heading">
+    <h2>Items</h2>
+    <span class="muted">{{ total }} total · showing {{ items|length }} from offset {{ offset }}</span>
+  </div>
+  <table class="data-table item-table">
+    <thead>
+      <tr><th>Kind</th><th>Key</th><th>State</th><th>Title</th><th>Author</th><th>Updated</th></tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td>{{ item.kind }}</td>
+        <td><a class="mono-link" href="/items/{{ item.id }}">{{ item.item_key }}</a></td>
+        <td>{{ item.state or '' }}</td>
+        <td><a href="/items/{{ item.id }}">{{ item.title }}</a></td>
+        <td>{{ item.author or '' }}</td>
+        <td>{{ item.updated_at or item.published_at or item.created_at or '' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <nav class="pager" aria-label="Repository pagination">
+    {% if offset > 0 %}<a href="?kind={{ kind or '' }}&state={{ state or '' }}&limit={{ limit }}&offset={{ [offset - limit, 0]|max }}">Previous</a>{% endif %}
+    {% if offset + items|length < total %}<a href="?kind={{ kind or '' }}&state={{ state or '' }}&limit={{ limit }}&offset={{ offset + limit }}">Next</a>{% endif %}
+  </nav>
+</section>
+{% endif %}
+{% endblock %}

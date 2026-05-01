@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Search · ghbb{% endblock %}
+{% block content %}
+<section class="section-block">
+  <h1>Search</h1>
+  <form class="filter-form" action="/search" method="get">
+    <label>Query<input type="search" name="q" value="{{ q or '' }}" required></label>
+    <label>Repo<input type="text" name="repo" value="{{ repo or '' }}" placeholder="llama.cpp"></label>
+    <label>Kind
+      <select name="kind">
+        <option value="" {% if not kind %}selected{% endif %}>Any</option>
+        {% for option in ['issue','pull','discussion','release'] %}
+        <option value="{{ option }}" {% if kind == option %}selected{% endif %}>{{ option }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>State<input type="text" name="state" value="{{ state or '' }}" placeholder="open"></label>
+    <label>Author<input type="text" name="author" value="{{ author or '' }}"></label>
+    <label>Label<input type="text" name="label" value="{{ label or '' }}"></label>
+    <button type="submit">Search</button>
+  </form>
+</section>
+
+{% if search %}
+<section class="section-block">
+  <div class="section-heading">
+    <h2>Results{% if search.query %} for <code>{{ search.query }}</code>{% endif %}</h2>
+    <span class="muted">{{ search.results|length }} shown · offset {{ search.offset }}</span>
+  </div>
+  {% if search.results %}
+    <ol class="result-list">
+      {% for result in search.results %}
+      <li class="result-row">
+        <div class="result-meta">
+          <a class="mono-link" href="/items/{{ result.item_id }}">{{ result.repo_name }} {{ result.kind }} {{ result.item_key }}</a>
+          <span>{{ result.state or 'unknown' }}</span>
+          <span>{{ result.doc_type }}{% if result.hit_author %} by {{ result.hit_author }}{% endif %}</span>
+        </div>
+        <h3><a href="/items/{{ result.item_id }}">{{ result.title }}</a></h3>
+        {% if result.snippet %}<p class="snippet">{{ result.snippet }}</p>{% endif %}
+        {% if result.url %}<a class="source-link" href="{{ result.url }}" rel="noreferrer" target="_blank">Original GitHub URL</a>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+    <nav class="pager" aria-label="Search pagination">
+      {% if search.offset > 0 %}<a href="/search?q={{ q }}&repo={{ repo or '' }}&kind={{ kind or '' }}&state={{ state or '' }}&author={{ author or '' }}&label={{ label or '' }}&limit={{ search.limit }}&offset={{ [search.offset - search.limit, 0]|max }}">Previous</a>{% endif %}
+      {% if search.results|length == search.limit %}<a href="/search?q={{ q }}&repo={{ repo or '' }}&kind={{ kind or '' }}&state={{ state or '' }}&author={{ author or '' }}&label={{ label or '' }}&limit={{ search.limit }}&offset={{ search.offset + search.limit }}">Next</a>{% endif %}
+    </nav>
+  {% else %}
+    <p class="muted">No results.</p>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

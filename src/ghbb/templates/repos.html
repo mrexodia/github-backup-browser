@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Repositories · ghbb{% endblock %}
+{% block content %}
+<section class="section-block">
+  <div class="section-heading">
+    <h1>Repositories</h1>
+  </div>
+  {% if repositories %}
+  <table class="data-table">
+    <thead>
+      <tr><th>Repository</th><th>Issues</th><th>PRs</th><th>Discussions</th><th>Releases</th></tr>
+    </thead>
+    <tbody>
+      {% for repo in repositories %}
+      <tr>
+        <td><a class="mono-link" href="/repos/{{ repo.owner }}/{{ repo.name }}">{{ repo.full_name }}</a></td>
+        <td>{{ repo.items.issue }}</td>
+        <td>{{ repo.items.pull }}</td>
+        <td>{{ repo.items.discussion }}</td>
+        <td>{{ repo.items.release }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">No repositories imported yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

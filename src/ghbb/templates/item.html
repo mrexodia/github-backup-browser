@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}{% if thread %}{{ thread.item.repo }} {{ thread.item.kind }} {{ thread.item.item_key }}{% else %}Item{% endif %} · ghbb{% endblock %}
+{% block content %}
+{% if thread %}
+{% set item = thread.item %}
+<article class="thread">
+  <header class="thread-header section-block">
+    <div class="thread-kicker"><a class="mono-link" href="/repos/{{ item.owner }}/{{ item.repo_name }}">{{ item.repo }}</a> · {{ item.kind }} {{ item.item_key }}</div>
+    <h1>{{ item.title }}</h1>
+    <dl class="meta-grid">
+      <div><dt>State</dt><dd>{{ item.state or '' }}</dd></div>
+      <div><dt>Author</dt><dd>{{ item.author or '' }}</dd></div>
+      <div><dt>Created</dt><dd>{{ item.created_at or '' }}</dd></div>
+      <div><dt>Updated</dt><dd>{{ item.updated_at or '' }}</dd></div>
+      {% if item.closed_at %}<div><dt>Closed</dt><dd>{{ item.closed_at }}</dd></div>{% endif %}
+      {% if item.published_at %}<div><dt>Published</dt><dd>{{ item.published_at }}</dd></div>{% endif %}
+      {% if item.merged_at %}<div><dt>Merged</dt><dd>{{ item.merged_at }}</dd></div>{% endif %}
+      {% if item.base_ref or item.head_ref %}<div><dt>Refs</dt><dd><code>{{ item.base_ref or '' }}</code> ← <code>{{ item.head_ref or '' }}</code></dd></div>{% endif %}
+    </dl>
+    {% if item.labels %}
+    <div class="label-row">
+      {% for label in item.labels %}<span>{{ label }}</span>{% endfor %}
+    </div>
+    {% endif %}
+    {% if item.url %}<a class="source-link" href="{{ item.url }}" rel="noreferrer" target="_blank">Original GitHub URL</a>{% endif %}
+  </header>
+
+  <section class="section-block markdown-block">
+    <h2>Body</h2>
+    <div class="markdown-content">{{ item.body|markdown }}</div>
+  </section>
+
+  {% if thread.comments %}
+  <section class="section-block timeline">
+    <h2>Comments and reviews</h2>
+    {% for comment in thread.comments %}
+    <article class="timeline-item">
+      <header>
+        <strong>{{ comment.kind }}</strong>
+        <span>by {{ comment.author or 'unknown' }}</span>
+        <time>{{ comment.created_at or comment.submitted_at or comment.published_at or '' }}</time>
+      </header>
+      {% if comment.state or comment.path %}
+      <div class="comment-meta">
+        {% if comment.state %}<span>state: {{ comment.state }}</span>{% endif %}
+        {% if comment.path %}<span>path: <code>{{ comment.path }}</code></span>{% endif %}
+      </div>
+      {% endif %}
+      {% if comment.diff_hunk %}<pre class="diff-hunk"><code>{{ comment.diff_hunk }}</code></pre>{% endif %}
+      <div class="markdown-content">{{ comment.body|markdown }}</div>
+      {% if comment.url %}<a class="source-link" href="{{ comment.url }}" rel="noreferrer" target="_blank">Original comment URL</a>{% endif %}
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if thread.attachments %}
+  <section class="section-block">
+    <h2>Attachment metadata</h2>
+    <table class="data-table">
+      <thead><tr><th>Filename</th><th>Type</th><th>Size</th><th>Status</th><th>URL</th></tr></thead>
+      <tbody>
+      {% for attachment in thread.attachments %}
+        <tr>
+          <td><code>{{ attachment.original_filename or attachment.saved_as or '' }}</code></td>
+          <td>{{ attachment.content_type or '' }}</td>
+          <td>{{ attachment.size_bytes or 0 }}</td>
+          <td>{{ attachment.http_status or '' }}{% if attachment.success is not none %} · success={{ attachment.success }}{% endif %}</td>
+          <td>{% if attachment.original_url %}<a href="{{ attachment.original_url }}" rel="noreferrer" target="_blank">source</a>{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  {% endif %}
+
+  {% if thread.release_assets %}
+  <section class="section-block">
+    <h2>Release assets</h2>
+    <table class="data-table">
+      <thead><tr><th>Name</th><th>Type</th><th>Size</th><th>Downloads</th><th>URL</th></tr></thead>
+      <tbody>
+      {% for asset in thread.release_assets %}
+        <tr>
+          <td><code>{{ asset.name }}</code></td>
+          <td>{{ asset.content_type or '' }}</td>
+          <td>{{ asset.size_bytes or 0 }}</td>
+          <td>{{ asset.download_count or 0 }}</td>
+          <td>{% if asset.browser_download_url %}<a href="{{ asset.browser_download_url }}" rel="noreferrer" target="_blank">download</a>{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  {% endif %}
+</article>
+{% endif %}
+{% endblock %}

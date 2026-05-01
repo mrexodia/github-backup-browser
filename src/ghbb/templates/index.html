@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}ghbb · local GitHub backup browser{% endblock %}
+{% block content %}
+<section class="hero compact-panel">
+  <p class="eyebrow">Local GitHub backup browser</p>
+  <h1>Search and browse archived GitHub threads.</h1>
+  <p class="lede">Use full text search across issues, pull requests, discussions, releases, comments, reviews, and attachment metadata.</p>
+  <form class="hero-search" action="/search" method="get">
+    <input type="search" name="q" placeholder="Try: Fabrice Bellard, KV cache, ggml_backend_cuda" autofocus>
+    <button type="submit">Search</button>
+  </form>
+</section>
+
+{% if stats %}
+<section class="section-block">
+  <div class="section-heading">
+    <h2>Repositories</h2>
+    <a href="/repos">View all</a>
+  </div>
+  <table class="data-table">
+    <thead>
+      <tr><th>Repository</th><th>Issues</th><th>PRs</th><th>Discussions</th><th>Releases</th></tr>
+    </thead>
+    <tbody>
+      {% for repo in repositories %}
+      <tr>
+        <td><a class="mono-link" href="/repos/{{ repo.owner }}/{{ repo.name }}">{{ repo.full_name }}</a></td>
+        <td>{{ repo.items.issue }}</td>
+        <td>{{ repo.items.pull }}</td>
+        <td>{{ repo.items.discussion }}</td>
+        <td>{{ repo.items.release }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="metric-strip" aria-label="Database totals">
+  <div><span>{{ stats.totals.items }}</span><small>items</small></div>
+  <div><span>{{ stats.totals.comments }}</span><small>comments/reviews</small></div>
+  <div><span>{{ stats.totals.attachments }}</span><small>attachments</small></div>
+  <div><span>{{ stats.totals.fts_docs }}</span><small>search docs</small></div>
+</section>
+{% endif %}
+{% endblock %}

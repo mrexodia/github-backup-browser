@@ -315,6 +315,30 @@ def show(
         _print_thread(thread)
 
 
+@app.command()
+def serve(
+    host: str = typer.Option("127.0.0.1", "--host", help="Host interface to bind."),
+    port: int = typer.Option(8765, "--port", help="TCP port to bind."),
+    reload: bool = typer.Option(False, "--reload", help="Reload on code changes."),
+) -> None:
+    """Run the local web UI and JSON API."""
+
+    try:
+        conn, _ = _open_imported_db()
+        conn.close()
+    except GhbbError as exc:
+        _die(str(exc))
+    console.print(f"Serving ghbb at http://{host}:{port}/")
+    import uvicorn
+
+    if reload:
+        uvicorn.run("ghbb.web:create_app", factory=True, host=host, port=port, reload=True)
+    else:
+        from .web import create_app
+
+        uvicorn.run(create_app(get_db_path()), host=host, port=port)
+
+
 def main() -> None:
     try:
         app()

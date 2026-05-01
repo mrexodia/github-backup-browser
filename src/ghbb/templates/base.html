@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ghbb{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/app.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-row">
+      <a class="brand" href="/">ghbb</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/search">Search</a>
+        <a href="/repos">Repositories</a>
+        <a href="/api/stats">API</a>
+      </nav>
+      <form class="top-search" action="/search" method="get">
+        <input type="search" name="q" value="{{ q or '' }}" placeholder="Search issues, PRs, discussions..." aria-label="Search query">
+        <button type="submit">Search</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="shell main-content">
+    {% if error %}
+      <section class="notice error">
+        <strong>Problem:</strong> {{ error }}
+      </section>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <span>DB: <code>{{ db_path }}</code></span>
+      {% if last_import %}
+        <span>Import: {{ last_import.status }} · {{ last_import.finished_at }}</span>
+      {% endif %}
+    </div>
+  </footer>
+</body>
+</html>
