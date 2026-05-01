@@ -1,6 +1,10 @@
 # ghbb - GitHub Backup Browser
 
-`ghbb` is a local SQLite/FTS browser for archives produced by `python-github-backup`. It imports issue, pull request, discussion, release, comment/review, attachment manifest, and release asset metadata so humans and agents can search without GitHub API access.
+`ghbb` is a local SQLite/FTS browser for archives produced by [`python-github-backup`](https://github.com/josegonzalez/python-github-backup). It imports issue, pull request, discussion, release, comment/review, attachment manifest, and release asset metadata so humans and agents can search without GitHub API access.
+
+**Note**: This project was 100% vibe coded. You can view the full agent session [here](https://pi.dev/session/#034f8d52d84abc5c970365cb4bed4249). It took gpt-5.5:xhigh around 30 minutes and 10M tokens to produce it.
+
+![](docs/screenshot.png)
 
 ## Quick start
 
