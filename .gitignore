@@ -6,5 +6,10 @@ dist/
 wheels/
 *.egg-info
 
+# Local ghbb databases
+*.db
+*.db-shm
+*.db-wal
+
 # Virtual environments
 .venv

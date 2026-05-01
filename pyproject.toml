@@ -1,14 +1,27 @@
 [project]
 name = "ghbb"
 version = "0.1.0"
-description = "Add your description here"
+description = "Local search and browser for python-github-backup archives"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "bleach>=6.3.0",
+    "fastapi>=0.136.1",
+    "jinja2>=3.1.6",
+    "markdown-it-py>=4.0.0",
+    "rich>=15.0.0",
+    "typer>=0.25.1",
+    "uvicorn[standard]>=0.46.0",
+]
 
 [project.scripts]
-ghbb = "ghbb:main"
+ghbb = "ghbb.cli:main"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+]
