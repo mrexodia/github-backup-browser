@@ -1,0 +1,14 @@
+[project]
+name = "ghbb"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+ghbb = "ghbb:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
