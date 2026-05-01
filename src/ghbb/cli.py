@@ -60,6 +60,23 @@ def _print_import_summary(summary: ImportSummary) -> None:
             console.print(f"- {message}")
 
 
+def _print_repo_table(repositories: list[dict]) -> None:
+    table = Table(title="Repositories", show_header=True, header_style="bold")
+    table.add_column("repo")
+    for kind in ("issue", "pull", "discussion", "release"):
+        table.add_column(kind, justify="right")
+    for repo in repositories:
+        items = repo.get("items", {})
+        table.add_row(
+            repo.get("full_name", ""),
+            str(items.get("issue", 0)),
+            str(items.get("pull", 0)),
+            str(items.get("discussion", 0)),
+            str(items.get("release", 0)),
+        )
+    console.print(table)
+
+
 def _print_stats(stats_data: dict) -> None:
     console.print(f"DB: [bold]{stats_data.get('db_path') or get_db_path()}[/bold]")
     last_import = stats_data.get("last_import")
@@ -71,20 +88,7 @@ def _print_stats(stats_data: dict) -> None:
         )
     console.print()
 
-    table = Table(title="Repositories", show_header=True, header_style="bold")
-    table.add_column("repo")
-    for kind in ("issue", "pull", "discussion", "release"):
-        table.add_column(kind, justify="right")
-    for repo in stats_data.get("repositories", []):
-        items = repo.get("items", {})
-        table.add_row(
-            repo.get("full_name", ""),
-            str(items.get("issue", 0)),
-            str(items.get("pull", 0)),
-            str(items.get("discussion", 0)),
-            str(items.get("release", 0)),
-        )
-    console.print(table)
+    _print_repo_table(stats_data.get("repositories", []))
 
     totals = stats_data.get("totals", {})
     console.print(f"Items:          [bold]{totals.get('items', 0)}[/bold]")
@@ -93,6 +97,15 @@ def _print_stats(stats_data: dict) -> None:
     console.print(f"Attachments:    [bold]{totals.get('attachments', 0)}[/bold]")
     console.print(f"Release assets: [bold]{totals.get('release_assets', 0)}[/bold]")
     console.print(f"FTS docs:       [bold]{totals.get('fts_docs', 0)}[/bold]")
+
+
+def _print_repos(stats_data: dict) -> None:
+    console.print(f"DB: [bold]{stats_data.get('db_path') or get_db_path()}[/bold]")
+    last_import = stats_data.get("last_import")
+    if last_import:
+        console.print(f"Last import: {last_import.get('status')} finished {last_import.get('finished_at')}")
+    console.print()
+    _print_repo_table(stats_data.get("repositories", []))
 
 
 def _print_search_results(data: dict) -> None:
@@ -255,7 +268,7 @@ def repos(json_output: bool = typer.Option(False, "--json", help="Print machine-
     if json_output:
         _print_json({"repositories": stats_data["repositories"]})
     else:
-        _print_stats({"db_path": str(db_path_value), "last_import": stats_data.get("last_import"), "repositories": stats_data["repositories"], "totals": {}})
+        _print_repos({"db_path": str(db_path_value), "last_import": stats_data.get("last_import"), "repositories": stats_data["repositories"]})
 
 
 @app.command()

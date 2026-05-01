@@ -21,6 +21,12 @@ ghbb = "ghbb.cli:main"
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
+[tool.hatch.build.targets.wheel]
+packages = ["src/ghbb"]
+
+[tool.hatch.build.targets.sdist]
+include = ["README.md", "docs", "src", "tests", "pyproject.toml"]
+
 [dependency-groups]
 dev = [
     "pytest>=9.0.3",
