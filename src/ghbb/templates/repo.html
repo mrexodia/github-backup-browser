@@ -9,7 +9,7 @@
       <h1><code>{{ repo.full_name }}</code></h1>
     </div>
   </div>
-  <form class="filter-form compact" method="get">
+  <form class="filter-form compact" method="get" autocomplete="off">
     <label>Kind
       <select name="kind">
         <option value="" {% if not kind %}selected{% endif %}>Any</option>
@@ -18,7 +18,7 @@
         {% endfor %}
       </select>
     </label>
-    <label>State<input type="text" name="state" value="{{ state or '' }}"></label>
+    <label>State<input type="text" name="state" value="{{ state or '' }}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
     <button type="submit">Filter</button>
   </form>
 </section>
@@ -36,9 +36,9 @@
       {% for item in items %}
       <tr>
         <td>{{ item.kind }}</td>
-        <td><a class="mono-link" href="/items/{{ item.id }}">{{ item.item_key }}</a></td>
+        <td><a class="mono-link" href="{{ local_item_path(item) }}">{{ item.item_key }}</a></td>
         <td>{{ item.state or '' }}</td>
-        <td><a href="/items/{{ item.id }}">{{ item.title }}</a></td>
+        <td><a href="{{ local_item_path(item) }}">{{ item.title }}</a></td>
         <td>{{ item.author or '' }}</td>
         <td>{{ item.updated_at or item.published_at or item.created_at or '' }}</td>
       </tr>

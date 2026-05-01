@@ -13,11 +13,11 @@
     <tbody>
       {% for repo in repositories %}
       <tr>
-        <td><a class="mono-link" href="/repos/{{ repo.owner }}/{{ repo.name }}">{{ repo.full_name }}</a></td>
-        <td>{{ repo.items.issue }}</td>
-        <td>{{ repo.items.pull }}</td>
-        <td>{{ repo.items.discussion }}</td>
-        <td>{{ repo.items.release }}</td>
+        <td><a class="mono-link" href="/{{ repo.owner }}/{{ repo.name }}">{{ repo.full_name }}</a></td>
+        <td>{{ repo["items"]["issue"] }}</td>
+        <td>{{ repo["items"]["pull"] }}</td>
+        <td>{{ repo["items"]["discussion"] }}</td>
+        <td>{{ repo["items"]["release"] }}</td>
       </tr>
       {% endfor %}
     </tbody>

@@ -15,8 +15,8 @@
         <a href="/repos">Repositories</a>
         <a href="/api/stats">API</a>
       </nav>
-      <form class="top-search" action="/search" method="get">
-        <input type="search" name="q" value="{{ q or '' }}" placeholder="Search issues, PRs, discussions..." aria-label="Search query">
+      <form class="top-search" action="/search" method="get" autocomplete="off">
+        <input type="search" name="q" value="{{ q or '' }}" placeholder="Search issues, PRs, discussions..." aria-label="Search query" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
         <button type="submit">Search</button>
       </form>
     </div>

@@ -5,7 +5,7 @@
 {% set item = thread.item %}
 <article class="thread">
   <header class="thread-header section-block">
-    <div class="thread-kicker"><a class="mono-link" href="/repos/{{ item.owner }}/{{ item.repo_name }}">{{ item.repo }}</a> · {{ item.kind }} {{ item.item_key }}</div>
+    <div class="thread-kicker"><a class="mono-link" href="/{{ item.owner }}/{{ item.repo_name }}">{{ item.repo }}</a> · {{ item.kind }} {{ item.item_key }}</div>
     <h1>{{ item.title }}</h1>
     <dl class="meta-grid">
       <div><dt>State</dt><dd>{{ item.state or '' }}</dd></div>

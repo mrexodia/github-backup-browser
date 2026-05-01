@@ -3,9 +3,9 @@
 {% block content %}
 <section class="section-block">
   <h1>Search</h1>
-  <form class="filter-form" action="/search" method="get">
-    <label>Query<input type="search" name="q" value="{{ q or '' }}" required></label>
-    <label>Repo<input type="text" name="repo" value="{{ repo or '' }}" placeholder="llama.cpp"></label>
+  <form class="filter-form" action="/search" method="get" autocomplete="off">
+    <label>Query<input type="search" name="q" value="{{ q or '' }}" required autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+    <label>Repo<input type="text" name="repo" value="{{ repo or '' }}" placeholder="llama.cpp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
     <label>Kind
       <select name="kind">
         <option value="" {% if not kind %}selected{% endif %}>Any</option>
@@ -14,9 +14,9 @@
         {% endfor %}
       </select>
     </label>
-    <label>State<input type="text" name="state" value="{{ state or '' }}" placeholder="open"></label>
-    <label>Author<input type="text" name="author" value="{{ author or '' }}"></label>
-    <label>Label<input type="text" name="label" value="{{ label or '' }}"></label>
+    <label>State<input type="text" name="state" value="{{ state or '' }}" placeholder="open" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+    <label>Author<input type="text" name="author" value="{{ author or '' }}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+    <label>Label<input type="text" name="label" value="{{ label or '' }}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
     <button type="submit">Search</button>
   </form>
 </section>
@@ -32,11 +32,11 @@
       {% for result in search.results %}
       <li class="result-row">
         <div class="result-meta">
-          <a class="mono-link" href="/items/{{ result.item_id }}">{{ result.repo_name }} {{ result.kind }} {{ result.item_key }}</a>
+          <a class="mono-link" href="{{ local_item_path(result) }}">{{ result.repo_name }} {{ result.kind }} {{ result.item_key }}</a>
           <span>{{ result.state or 'unknown' }}</span>
           <span>{{ result.doc_type }}{% if result.hit_author %} by {{ result.hit_author }}{% endif %}</span>
         </div>
-        <h3><a href="/items/{{ result.item_id }}">{{ result.title }}</a></h3>
+        <h3><a href="{{ local_item_path(result) }}">{{ result.title }}</a></h3>
         {% if result.snippet %}<p class="snippet">{{ result.snippet }}</p>{% endif %}
         {% if result.url %}<a class="source-link" href="{{ result.url }}" rel="noreferrer" target="_blank">Original GitHub URL</a>{% endif %}
       </li>

@@ -5,8 +5,8 @@
   <p class="eyebrow">Local GitHub backup browser</p>
   <h1>Search and browse archived GitHub threads.</h1>
   <p class="lede">Use full text search across issues, pull requests, discussions, releases, comments, reviews, and attachment metadata.</p>
-  <form class="hero-search" action="/search" method="get">
-    <input type="search" name="q" placeholder="Try: Fabrice Bellard, KV cache, ggml_backend_cuda" autofocus>
+  <form class="hero-search" action="/search" method="get" autocomplete="off">
+    <input type="search" name="q" placeholder="Try: Fabrice Bellard, KV cache, ggml_backend_cuda" autofocus autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
     <button type="submit">Search</button>
   </form>
 </section>
@@ -24,11 +24,11 @@
     <tbody>
       {% for repo in repositories %}
       <tr>
-        <td><a class="mono-link" href="/repos/{{ repo.owner }}/{{ repo.name }}">{{ repo.full_name }}</a></td>
-        <td>{{ repo.items.issue }}</td>
-        <td>{{ repo.items.pull }}</td>
-        <td>{{ repo.items.discussion }}</td>
-        <td>{{ repo.items.release }}</td>
+        <td><a class="mono-link" href="/{{ repo.owner }}/{{ repo.name }}">{{ repo.full_name }}</a></td>
+        <td>{{ repo["items"]["issue"] }}</td>
+        <td>{{ repo["items"]["pull"] }}</td>
+        <td>{{ repo["items"]["discussion"] }}</td>
+        <td>{{ repo["items"]["release"] }}</td>
       </tr>
       {% endfor %}
     </tbody>
@@ -36,10 +36,10 @@
 </section>
 
 <section class="metric-strip" aria-label="Database totals">
-  <div><span>{{ stats.totals.items }}</span><small>items</small></div>
-  <div><span>{{ stats.totals.comments }}</span><small>comments/reviews</small></div>
-  <div><span>{{ stats.totals.attachments }}</span><small>attachments</small></div>
-  <div><span>{{ stats.totals.fts_docs }}</span><small>search docs</small></div>
+  <div><span>{{ stats["totals"]["items"] }}</span><small>items</small></div>
+  <div><span>{{ stats["totals"]["comments"] }}</span><small>comments/reviews</small></div>
+  <div><span>{{ stats["totals"]["attachments"] }}</span><small>attachments</small></div>
+  <div><span>{{ stats["totals"]["fts_docs"] }}</span><small>search docs</small></div>
 </section>
 {% endif %}
 {% endblock %}
